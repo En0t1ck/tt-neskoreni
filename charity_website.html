@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТТ Нескорені - Реабілітація захисників України</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0057b7 0%, #ffd700 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .hero {
+            /* ⬇️ ЗМІНИТИ ФОТО: Замініть URL нижче на шлях до вашого фото */
+            background: linear-gradient(rgba(0, 87, 183, 0.7), rgba(0, 87, 183, 0.8)), 
+                        url('images/hero-background.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-mission {
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #0057b7;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .about-content {
+            background: #f8f9fa;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-content h3 {
+            color: #0057b7;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .values {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .value-card {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #ffd700;
+        }
+
+        .value-card h4 {
+            color: #0057b7;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .photo-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .photo-caption {
+            padding: 1.5rem;
+            background: white;
+            text-align: center;
+            color: #0057b7;
+            font-weight: 600;
+        }
+
+        .team-section {
+            background: linear-gradient(to bottom, #f8f9fa, white);
+        }
+
+        .leader-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            border-left: 5px solid #0057b7;
+        }
+
+        .leader-card h3 {
+            color: #0057b7;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-card .position {
+            color: #ffd700;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .leader-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .team-description {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .donate-section {
+            background: linear-gradient(135deg, #0057b7 0%, #004494 100%);
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .donate-section h2 {
+            color: white;
+        }
+
+        .donate-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .donate-intro {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .donate-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .donate-card {
+            background: white;
+            color: #333;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .donate-card h3 {
+            color: #0057b7;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .donate-info {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .donate-info p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .donate-info strong {
+            color: #0057b7;
+            min-width: 120px;
+        }
+
+        .donate-info span {
+            text-align: right;
+            word-break: break-all;
+        }
+
+        .qr-button {
+            display: block;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #0057b7;
+            padding: 1rem 2rem;
+            text-align: center;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .qr-button:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .values {
+                flex-direction: column;
+            }
+
+            .photo-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .donate-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">ТТ Нескорені</div>
+            <ul class="nav-links">
+                <li><a href="#home">Головна</a></li>
+                <li><a href="#about">Про нас</a></li>
+                <li><a href="#team">Команда</a></li>
+                <li><a href="#donate">Підтримати</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <!-- ⬇️ РЕДАГУВАТИ ТЕКСТ: Змініть заголовки та текст нижче -->
+        <h1>Допомагаємо нашим героям</h1>
+        <p>Ми допомагаємо військовим, які отримали поранення, втратили кінцівки, зір чи слух, пройти шлях реабілітації.</p>
+        <p class="hero-mission">Наша місія - створювати умови для фізичного, психологічного та соціального відновлення героїв.</p>
+    </section>
+
+    <section id="about">
+        <h2>Про нас</h2>
+        <div class="about-content">
+            <!-- ⬇️ РЕДАГУВАТИ ТЕКСТ: Змініть опис організації -->
+            <h3>Громадська організація «ТТ Нескорені»</h3>
+            <p>Обʼєднує ветеранів, волонтерів і фахівців, які щодня працюють заради відновлення наших захисників. Ми допомагаємо бійцям пройти реабілітацію після поранень, знайти нові сили через спорт і підтримку побратимів, повернутися до активного життя.</p>
+            
+            <h4 style="color: #0057b7; margin-top: 2rem; margin-bottom: 1rem; font-size: 1.5rem;">Наші цінності:</h4>
+            <div class="values">
+                <!-- ⬇️ РЕДАГУВАТИ: Змініть цінності організації -->
+                <div class="value-card">
+                    <h4>🤝 Людяність</h4>
+                    <p>Турбота про кожного захисника</p>
+                </div>
+                <div class="value-card">
+                    <h4>💪 Підтримка</h4>
+                    <p>Разом на шляху відновлення</p>
+                </div>
+                <div class="value-card">
+                    <h4>🛡️ Незламність</h4>
+                    <p>Сила духу наших героїв</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ГАЛЕРЕЯ ФОТОГРАФІЙ ========== -->
+        <!-- ⬇️ ЯК ДОДАТИ ФОТО: 
+             1. Покладіть ваші фото в папку "images" 
+             2. Замініть src="images/photo1.jpg" на назву вашого файлу
+             3. Змініть текст у <div class="photo-caption">
+             4. Щоб додати більше фото - скопіюйте блок <div class="photo-card">...</div>
+        -->
+        <div class="photo-gallery">
+            
+            <!-- ФОТО 1 -->
+            <div class="photo-card">
+                <img src="images/photo1.jpg" alt="Реабілітація">
+                <div class="photo-caption">Фізична реабілітація</div>
+            </div>
+
+            <!-- ФОТО 2 -->
+            <div class="photo-card">
+                <img src="images/photo2.jpg" alt="Спорт">
+                <div class="photo-caption">Спорт для відновлення</div>
+            </div>
+
+            <!-- ФОТО 3 -->
+            <div class="photo-card">
+                <img src="images/photo3.jpg" alt="Підтримка">
+                <div class="photo-caption">Підтримка побратимів</div>
+            </div>
+
+            <!-- ⬇️ ДОДАТИ ЧЕТВЕРТЕ ФОТО: Розкоментуйте цей блок (видаліть <!-- та -->) -->
+            <!--
+            <div class="photo-card">
+                <img src="images/photo4.jpg" alt="Опис фото">
+                <div class="photo-caption">Ваш текст тут</div>
+            </div>
+            -->
+
+        </div>
+        <!-- ========== КІНЕЦЬ ГАЛЕРЕЇ ========== -->
+
+    </section>
+
+    <section id="team" class="team-section">
+        <h2>Керівник і команда</h2>
+        
+        <!-- ⬇️ РЕДАГУВАТИ: Інформація про керівника -->
+        <div class="leader-card">
+            <h3>Сарматов Олексій Ігорович</h3>
+            <div class="position">Голова організації</div>
+            <p>Боєць, учасник бойових дій, уродженець Донецька. З перших днів повномасштабного вторгнення він став на захист України. У минулому спортсмен, професійно займався настільним тенісом.</p>
+            <p>Сьогодні він присвятив себе реабілітації побратимів та розвитку спортивної команди «Нескорені».</p>
+        </div>
+
+        <!-- ⬇️ РЕДАГУВАТИ: Опис команди -->
+        <div class="team-description">
+            <p><strong>Наша команда</strong> — це ветерани, волонтери, тренери та спеціалісти з реабілітації.</p>
+            <p>Разом ми створюємо простір, де кожен воїн відчуває підтримку і силу рухатися вперед.</p>
+        </div>
+    </section>
+
+    <section id="donate" class="donate-section">
+        <h2>Підтримайте наших героїв</h2>
+        <div class="donate-content">
+            <!-- ⬇️ РЕДАГУВАТИ: Текст про донати -->
+            <p class="donate-intro">
+                Ваша підтримка допомагає нашим захисникам повертатися до повноцінного життя. 
+                Кожна гривня йде на реабілітацію, спортивне обладнання та психологічну підтримку бійців.
+            </p>
+
+            <div class="donate-cards">
+                <!-- ⬇️ РЕДАГУВАТИ: Банківські реквізити (якщо зміняться) -->
+                <div class="donate-card">
+                    <h3>💳 Реквізити для переказу</h3>
+                    <div class="donate-info">
+                        <p>
+                            <strong>Отримувач:</strong>
+                            <span>ГО ТТН</span>
+                        </p>
+                        <p>
+                            <strong>Код ЄДРПОУ:</strong>
+                            <span>45681630</span>
+                        </p>
+                        <p>
+                            <strong>IBAN:</strong>
+                            <span>UA363052990000026001036244348</span>
+                        </p>
+                        <p>
+                            <strong>Банк:</strong>
+                            <span>АТ КБ «ПРИВАТБАНК»</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ⬇️ РЕДАГУВАТИ: QR-код посилання (якщо зміниться) -->
+                <div class="donate-card">
+                    <h3>📱 QR-код для оплати</h3>
+                    <p style="text-align: center; margin-bottom: 1.5rem;">
+                        Швидкий спосіб підтримати нас через НБУ QR-код
+                    </p>
+                    <a href="https://bank.gov.ua/qr/QkNECjAwMgoyClVDVAoKw84g0tLNClVBMzYzMDUyOTkwMDAwMDI2MDAxMDM2MjQ0MzQ4ClVBSAo0NTY4MTYzMAoKCgo=" 
+                       class="qr-button" 
+                       target="_blank">
+                        🔗 Сплатити через QR-код
+                    </a>
+                    <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                        Відкриється у вашому банківському додатку
+                    </p>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem;">
+                <strong>Дякуємо за вашу підтримку! Разом до перемоги! 🇺🇦</strong>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <!-- ⬇️ РЕДАГУВАТИ: Контактна інформація внизу сайту -->
+        <p><strong>ГО "ТТ Нескорені"</strong></p>
+        <p>Разом до перемоги! 🇺🇦</p>
+        <div class="contact-info">
+            <p>© 2025 ТТ Нескорені. Всі права захищені.</p>
+        </div>
+    </footer>
+</body>
+</html>
